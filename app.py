@@ -171,10 +171,13 @@ st.markdown(
     footer {visibility: hidden !important;}
     header {visibility: hidden !important;}
 
-    /* Sidebar custom dark theme */
+    /* Sidebar custom light theme */
     section[data-testid="stSidebar"] {
-        background-color: #0A0A0A !important;
-        border-right: 1px solid #222 !important;
+        background-color: #ffffff !important;
+        border-right: 1px solid #c8d7f2 !important;
+    }
+    section[data-testid="stSidebar"] * {
+        color: #0b1a2b !important;
     }
     </style>
     """,
@@ -248,6 +251,6 @@ st.markdown("---")
 if total_files == 0:
     st.info("No datasets loaded yet. Go to **Upload Data** page.")
 else:
-    st.subheader("📁 Loaded Datasets")
+    st.subheader("Loaded Datasets")
     for name, df in st.session_state.datasets.items():
-        st.markdown(f"**{name}** — {df.shape[0]} rows, {df.shape[1]} columns")
+        st.markdown(f"**{name}** - {df.shape[0]} rows, {df.shape[1]} columns")
