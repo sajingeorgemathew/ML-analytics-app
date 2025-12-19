@@ -6,10 +6,7 @@ from modules.visualizations import (
 )
 from modules.descriptive import (
     plot_histogram,
-    plot_boxplot,
-    plot_scatter,
     plot_corr_heatmap,
-    plot_pairplot,
     plot_bar,
 )
 from modules.theme import load_theme
@@ -92,23 +89,6 @@ with tab3:
 
     st.markdown("---")
 
-    # ---------- BOXPLOT ----------
-    st.markdown("### Boxplot")
-    box_col = st.selectbox("Select a column", numeric_cols, key="box_col")
-    if st.button("Plot Boxplot"):
-        plot_boxplot(df, box_col)
-
-    st.markdown("---")
-
-    # ---------- SCATTER ----------
-    st.markdown("### Scatter Plot")
-    scatter_x = st.selectbox("X-axis", numeric_cols, key="scatter_x")
-    scatter_y = st.selectbox("Y-axis", numeric_cols, key="scatter_y")
-    if st.button("Plot Scatter"):
-        plot_scatter(df, scatter_x, scatter_y)
-
-    st.markdown("---")
-
     # ---------- CORRELATION HEATMAP ----------
     st.markdown("### Correlation Heatmap")
     heat_cols = st.multiselect(
@@ -118,19 +98,6 @@ with tab3:
     )
     if st.button("Plot Heatmap"):
         plot_corr_heatmap(df, heat_cols)
-
-    st.markdown("---")
-
-    # ---------- PAIRPLOT ----------
-    st.markdown("### Pairplot")
-    pair_cols = st.multiselect(
-        "Select up to 5 columns",
-        numeric_cols,
-        default=numeric_cols[:3]
-    )
-    if 0 < len(pair_cols) <= 5:
-        if st.button("Generate Pairplot"):
-            plot_pairplot(df, pair_cols)
 
 
 # ======================================================
