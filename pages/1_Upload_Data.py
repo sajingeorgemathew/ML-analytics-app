@@ -11,7 +11,7 @@ if "admin_logged_in" not in st.session_state or not st.session_state.admin_logge
     st.error("Access Denied! Please login from the admin page.")
     st.stop()
 
-st.title("📁 Upload Data")
+st.title("Upload Data")
 
 # -------- GLOBAL DATASET STORAGE (persistent across pages) --------
 if "active_dataset_name" not in st.session_state:

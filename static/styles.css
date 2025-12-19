@@ -1,14 +1,27 @@
 /* ===========================================================
-   COMET RED/BLACK THEME — FULL CLEAN, FIXED FINAL VERSION
+   LIGHT BLUE/WHITE THEME - CLEAN, HIGH CONTRAST
    =========================================================== */
 
+:root {
+    --bg-1: #f4f8ff;
+    --bg-2: #e9f2ff;
+    --bg-3: #dfeaff;
+    --ink: #0b1a2b;
+    --muted: #5b6b80;
+    --accent: #2f6fe4;
+    --accent-2: #68a8ff;
+    --card-bg: rgba(255, 255, 255, 0.78);
+    --border: #c8d7f2;
+    --shadow: 0 8px 24px rgba(25, 60, 120, 0.08);
+}
+
 /* =======================================
-   Animated Background
+   Animated Background (soft)
    ======================================= */
 [data-testid="stAppViewContainer"] {
-    background: linear-gradient(-45deg, #000000, #1a0000, #8b0000, #300000);
-    background-size: 400% 400%;
-    animation: bgAnimation 12s ease infinite;
+    background: linear-gradient(-45deg, var(--bg-1), var(--bg-2), #ffffff, var(--bg-3));
+    background-size: 300% 300%;
+    animation: bgAnimation 18s ease infinite;
 }
 @keyframes bgAnimation {
     0% { background-position: 0% 50%; }
@@ -17,7 +30,7 @@
 }
 
 /* =======================================
-   Floating Particles
+   Floating Particles (subtle blue)
    ======================================= */
 [data-testid="stAppViewContainer"]::before {
     content: "";
@@ -27,58 +40,58 @@
     pointer-events: none;
     z-index: -1;
     background-image:
-        radial-gradient(circle, rgba(255,0,0,0.6) 1px, transparent 1px),
-        radial-gradient(circle, rgba(255,0,0,0.3) 1px, transparent 1px);
-    background-size: 12px 12px, 18px 18px;
-    opacity: 0.23;
-    animation: particleFloat 25s linear infinite;
+        radial-gradient(circle, rgba(47,111,228,0.25) 1px, transparent 1px),
+        radial-gradient(circle, rgba(104,168,255,0.20) 1px, transparent 1px);
+    background-size: 16px 16px, 26px 26px;
+    opacity: 0.4;
+    animation: particleFloat 30s linear infinite;
 }
 @keyframes particleFloat {
     0% { transform: translate(0,0); }
-    50% { transform: translate(40px, -50px); }
+    50% { transform: translate(30px, -40px); }
     100% { transform: translate(0,0); }
 }
 
 /* =======================================
-   Global Text — White
+   Global Text - Dark Ink
    ======================================= */
 body, p, span, div, label {
-    color: #f0f0f0 !important;
+    color: var(--ink) !important;
 }
 
 /* =======================================
    Headings
    ======================================= */
 h1, h2, h3 {
-    color: #ff002f !important;
-    text-shadow: 0 0 12px rgba(255,0,50,0.5);
+    color: var(--accent) !important;
+    text-shadow: 0 2px 8px rgba(47,111,228,0.18);
 }
 
 /* =======================================
    Sidebar
    ======================================= */
 section[data-testid="stSidebar"] {
-    background: rgba(0,0,0,0.65) !important;
-    border-right: 1px solid rgba(255,0,0,0.25);
-    backdrop-filter: blur(12px);
+    background: rgba(255,255,255,0.92) !important;
+    border-right: 1px solid var(--border);
+    backdrop-filter: blur(8px);
 }
 section[data-testid="stSidebar"] * {
-    color: #f0f0f0 !important;
+    color: var(--ink) !important;
 }
 
 /* =======================================
    Cards
    ======================================= */
 .card {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,0,0,0.45);
+    background: var(--card-bg);
+    border: 1px solid var(--border);
     border-radius: 14px;
     padding: 18px;
     margin-bottom: 1.3rem;
-    backdrop-filter: blur(6px);
+    box-shadow: var(--shadow);
 }
 .card-title {
-    color: #ff335c !important;
+    color: var(--accent) !important;
 }
 .card-value {
     font-size: 1.7rem;
@@ -89,38 +102,39 @@ section[data-testid="stSidebar"] * {
    Buttons
    ======================================= */
 .stButton > button {
-    background: linear-gradient(135deg, #ff003c, #b8002c);
-    color: white !important;
+    background: linear-gradient(135deg, var(--accent), #1f56c7);
+    color: #ffffff !important;
     border-radius: 40px;
     padding: 0.55rem 1.5rem;
     font-weight: 600;
-    box-shadow: 0 0 12px rgba(255,0,60,0.5);
+    box-shadow: 0 10px 20px rgba(47,111,228,0.18);
     border: none;
 }
 .stButton > button:hover {
-    transform: scale(1.06);
-    box-shadow: 0 0 22px rgba(255,0,60,0.8);
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: 0 14px 28px rgba(47,111,228,0.24);
 }
 
 /* =======================================
    Tabs
    ======================================= */
 .stTabs [data-baseweb="tab"] {
-    background: rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.8);
     border-radius: 12px;
-    border: 1px solid rgba(255,0,0,0.35);
-    color: white !important;
+    border: 1px solid var(--border);
+    color: var(--ink) !important;
 }
 .stTabs [data-baseweb="tab"]:hover {
-    background: rgba(255,0,60,0.25);
+    background: rgba(47,111,228,0.10);
 }
 
 /* =======================================
    Dataframe Tables
    ======================================= */
 [data-testid="stDataFrame"] {
-    background: rgba(30,30,30,0.7) !important;
+    background: rgba(255,255,255,0.9) !important;
     border-radius: 10px !important;
+    border: 1px solid var(--border);
 }
 
 /* ===========================================================
@@ -129,61 +143,61 @@ section[data-testid="stSidebar"] * {
 
 /* Text input */
 div[data-baseweb="input"] input {
-    background: rgba(35,0,0,0.7) !important;
-    border: 1px solid rgba(255,0,60,0.5) !important;
-    color: white !important;
+    background: #ffffff !important;
+    border: 1px solid var(--border) !important;
+    color: var(--ink) !important;
     border-radius: 10px;
 }
 
 /* CLOSED selectbox (label area) */
 div[data-baseweb="select"] div[role="button"],
 div[data-baseweb="select"] div[aria-expanded="false"] {
-    background-color: rgba(35, 0, 0, 0.85) !important;
-    color: #ffffff !important;
+    background-color: #ffffff !important;
+    color: var(--ink) !important;
     border-radius: 10px !important;
 }
 
 /* Text inside collapsed selectbox */
 div[data-baseweb="select"] div[aria-expanded="false"] * {
-    color: #ffffff !important;
+    color: var(--ink) !important;
 }
 
 /* Selectbox outer container */
 div[data-baseweb="select"] {
-    background-color: rgba(35, 0, 0, 0.85) !important;
-    border: 1px solid rgba(255, 0, 60, 0.55) !important;
+    background-color: #ffffff !important;
+    border: 1px solid var(--border) !important;
     border-radius: 10px !important;
 }
 
 /* Ensure no white wrappers stay */
 div[data-baseweb="select"] > div:first-child {
-    background-color: rgba(35, 0, 0, 0.85) !important;
+    background-color: #ffffff !important;
 }
 
 /* Dropdown arrow icon */
 div[data-baseweb="select"] svg {
-    fill: #ff6b6b !important;
+    fill: var(--accent) !important;
 }
 
 /* OPENED dropdown menu */
 ul[role="listbox"] {
-    background: rgba(20,0,0,0.9) !important;
-    border: 1px solid rgba(255,0,60,0.4) !important;
+    background: #ffffff !important;
+    border: 1px solid var(--border) !important;
 }
 ul[role="listbox"] li {
-    color: white !important;
+    color: var(--ink) !important;
 }
 ul[role="listbox"] li:hover {
-    background: rgba(255,0,60,0.35) !important;
+    background: rgba(47,111,228,0.10) !important;
 }
 
 /* =======================================
    Textareas
    ======================================= */
 textarea {
-    background: rgba(35,0,0,0.7) !important;
-    border: 1px solid rgba(255,0,60,0.5) !important;
-    color: white !important;
+    background: #ffffff !important;
+    border: 1px solid var(--border) !important;
+    color: var(--ink) !important;
 }
 
 /* =======================================
@@ -191,30 +205,30 @@ textarea {
    ======================================= */
 .streamlit-expanderHeader,
 .streamlit-expanderHeader * {
-    background: rgba(25, 0, 0, 0.65) !important;
-    color: #ffffff !important;
+    background: rgba(255,255,255,0.9) !important;
+    color: var(--ink) !important;
 }
 .streamlit-expanderContent,
 .streamlit-expanderContent * {
-    background: rgba(15, 0, 0, 0.55) !important;
-    color: #ffffff !important;
+    background: rgba(255,255,255,0.85) !important;
+    color: var(--ink) !important;
 }
 
 /* ===========================================================
-   FILE UPLOADER (Final Working Version)
+   FILE UPLOADER
    =========================================================== */
 
 /* Outer container */
 .stFileUploader {
-    background: rgba(35,0,0,0.45) !important;
-    border: 2px dashed rgba(255,0,50,0.45) !important;
+    background: rgba(255,255,255,0.7) !important;
+    border: 2px dashed var(--border) !important;
     border-radius: 12px !important;
     padding: 1.2rem !important;
 }
 
 /* Dropzone */
 [data-testid="stFileUploader-dropzone"] {
-    background: rgba(35,0,0,0.45) !important;
+    background: rgba(255,255,255,0.7) !important;
     border-radius: 12px !important;
 }
 
@@ -223,72 +237,32 @@ textarea {
     background: transparent !important;
 }
 
-/* Instruction text → black only */
+/* Instruction text */
 [data-testid="stFileUploader-dropzone"] span,
 [data-testid="stFileUploader-dropzone"] p,
 [data-testid="stFileUploaderDropzoneInstructions"] *,
 [data-testid="stFileUploaderDropzoneInstructionsText"] {
-    color: #000000 !important;
+    color: var(--ink) !important;
 }
 
 /* Uploaded file names */
 .stFileUploader div[role="alert"],
 .stFileUploader div[role="textbox"] {
     background: transparent !important;
-    color: #ffffff !important;
+    color: var(--ink) !important;
 }
 
 /* Browse button */
 .stFileUploader button {
-    background: linear-gradient(135deg, #ff003c, #b8002c) !important;
-    color: white !important;
+    background: linear-gradient(135deg, var(--accent), #1f56c7) !important;
+    color: #ffffff !important;
     border-radius: 10px !important;
 }
+
 /* ===========================================================
-   FIX — STREAMLIT PORTAL DROPDOWN (BaseWeb Layer)
+   STREAMLIT PORTAL DROPDOWNS / LAYERS
    =========================================================== */
 
-/* The outer floating dropdown layer */
-[data-baseweb="layer"],
-[data-baseweb="popover"],
-[data-baseweb="menu"] {
-    background-color: rgba(20, 0, 0, 0.95) !important;
-    border: 1px solid rgba(255,0,60,0.5) !important;
-    backdrop-filter: blur(10px);
-    color: #ffffff !important;
-}
-
-/* The actual dropdown menu list */
-[data-baseweb="menu"] ul,
-[data-baseweb="menu"] div {
-    background-color: rgba(20, 0, 0, 0.95) !important;
-    color: #ffffff !important;
-}
-
-/* Dropdown option text */
-[data-baseweb="menu"] div[role="option"],
-[data-baseweb="menu"] li {
-    color: #ffffff !important;
-    background: transparent !important;
-}
-
-/* Hover effect */
-[data-baseweb="menu"] div[role="option"]:hover,
-[data-baseweb="menu"] li:hover {
-    background-color: rgba(255, 0, 60, 0.35) !important;
-}
-
-/* Remove Streamlit's forced padding/white wrappers */
-[data-baseweb="menu"] * {
-    background: transparent !important;
-    color: #ffffff !important;
-}
-/* ===========================================================
-   GLOBAL FIX FOR ALL STREAMLIT PORTAL ELEMENTS
-   Dropdowns, performance blocks, metrics, tooltips, etc.
-   =========================================================== */
-
-/* Entire floating layer (dropdowns, models panel, popup boxes) */
 [data-baseweb="layer"],
 [data-baseweb="popover"],
 [data-baseweb="menu"],
@@ -297,13 +271,12 @@ textarea {
 [data-testid="stNotification"],
 [data-testid="stMetricValue"],
 [data-testid="stMetricDelta"] {
-    background-color: rgba(0, 0, 0, 0.95) !important;
-    border: 1px solid rgba(255, 215, 0, 0.4) !important;
-    color: #FFD700 !important;
-    backdrop-filter: blur(8px);
+    background-color: #ffffff !important;
+    border: 1px solid var(--border) !important;
+    color: var(--ink) !important;
+    backdrop-filter: blur(6px);
 }
 
-/* Typography inside all layer elements */
 [data-baseweb="layer"] *,
 [data-baseweb="popover"] *,
 [data-baseweb="menu"] *,
@@ -312,8 +285,8 @@ textarea {
 [data-testid="stNotification"] *,
 [data-testid="stMetricValue"] *,
 [data-testid="stMetricDelta"] * {
-    color: #FFD700 !important;      /* bold yellow text */
-    font-weight: 700 !important;    /* bold */
+    color: var(--ink) !important;
+    font-weight: 600 !important;
     background: transparent !important;
 }
 
@@ -321,51 +294,51 @@ textarea {
 [data-baseweb="menu"] div[role="option"],
 [data-baseweb="menu"] li {
     background: transparent !important;
-    color: #FFD700 !important;
-    font-weight: 700 !important;
+    color: var(--ink) !important;
+    font-weight: 600 !important;
 }
 
 /* Hover effect */
 [data-baseweb="menu"] div[role="option"]:hover,
 [data-baseweb="menu"] li:hover {
-    background-color: rgba(255, 215, 0, 0.15) !important;
+    background-color: rgba(47,111,228,0.10) !important;
 }
 
-/* Fix for white tables appearing in evaluation section */
+/* Tables */
 .stTable, .stTable * {
-    background-color: rgba(0,0,0,0.9) !important;
-    color: #FFD700 !important;
-    font-weight: 700 !important;
+    background-color: #ffffff !important;
+    color: var(--ink) !important;
+    font-weight: 600 !important;
 }
 
-/* Fix metric containers (RMSE, MAE, R², etc.) */
+/* Fix metric containers */
 [data-testid="stMetricValue"] {
-    color: #FFD700 !important;
+    color: var(--ink) !important;
 }
 [data-testid="stMetricDelta"] {
-    color: #FFD700 !important;
+    color: var(--muted) !important;
 }
 
 /* ===========================================================
-   FIX — st.json() BLOCK (was white background + white text)
+   st.json BLOCK
    =========================================================== */
 
 [data-testid="stJson"] {
-    background-color: rgba(0, 0, 0, 0.9) !important;
-    color: #FFD700 !important;
+    background-color: #ffffff !important;
+    color: var(--ink) !important;
     border-radius: 10px !important;
     padding: 15px !important;
-    border: 1px solid rgba(255, 215, 0, 0.4) !important;
+    border: 1px solid var(--border) !important;
 }
 
 [data-testid="stJson"] * {
-    color: #FFD700 !important;
-    font-weight: 700 !important;
+    color: var(--ink) !important;
+    font-weight: 600 !important;
     background: transparent !important;
 }
 
 /* ===========================================================
-   FIX — Dropdown scrollbar (make visible)
+   Dropdown scrollbar
    =========================================================== */
 
 ul[role="listbox"]::-webkit-scrollbar {
@@ -373,17 +346,17 @@ ul[role="listbox"]::-webkit-scrollbar {
 }
 
 ul[role="listbox"]::-webkit-scrollbar-track {
-    background: rgba(50, 0, 0, 0.9) !important;
+    background: #e9f2ff !important;
 }
 
 ul[role="listbox"]::-webkit-scrollbar-thumb {
-    background: #FF0000 !important;
+    background: var(--accent) !important;
     border-radius: 10px !important;
-    border: 1px solid #AA0000 !important;
+    border: 1px solid #1f56c7 !important;
 }
 
 ul[role="listbox"]::-webkit-scrollbar-thumb:hover {
-    background: #FF3333 !important;
+    background: #1f56c7 !important;
 }
 
 /* Hide Streamlit white warning banner */
@@ -407,21 +380,21 @@ div.stDeployButton {display: none !important;}
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0,0,0,0.90);
+    background: rgba(255,255,255,0.95);
     z-index: 9999;
     display: flex;
     justify-content: center;
     align-items: center;
     font-size: 3rem;
     font-weight: bold;
-    color: #ff2b4f;
-    text-shadow: 0 0 20px #ff2b4f;
-    animation: pulse 1.5s infinite;
+    color: var(--accent);
+    text-shadow: 0 0 16px rgba(47,111,228,0.25);
+    animation: pulse 1.6s infinite;
 }
 
 /* Glow animation */
 @keyframes pulse {
-    0%   { opacity: 0.3; }
+    0%   { opacity: 0.4; }
     50%  { opacity: 1; }
-    100% { opacity: 0.3; }
+    100% { opacity: 0.4; }
 }

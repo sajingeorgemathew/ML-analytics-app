@@ -47,7 +47,7 @@ task_type = model_state.get("task_type", "unknown")
 best_model_name = model_state.get("best_model_name", "N/A")
 metrics = model_state.get("metrics", {})
 
-st.title("📄 Download Project Report")
+st.title("Download Project Report")
 
 st.markdown(
     """
@@ -85,7 +85,7 @@ def build_pdf_report() -> bytes:
     # ======================================================
     #   TITLE
     # ======================================================
-    title = f"InsightCure Analytics Report – {dataset_name}"
+    title = f"InsightCure Analytics Report - {dataset_name}"
     story.append(Paragraph(title, styles["Title"]))
     story.append(Spacer(1, 12))
 

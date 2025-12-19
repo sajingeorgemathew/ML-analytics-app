@@ -85,7 +85,7 @@ if not st.session_state.admin_logged_in:
                 position: fixed;
                 width: 100%; height: 100%;
                 top: 0; left: 0;
-                background: rgba(0,0,0,0.55);
+                background: rgba(255,255,255,0.65);
                 z-index: 0;
             }}
 
@@ -93,13 +93,20 @@ if not st.session_state.admin_logged_in:
                 z-index: 2;
                 position: relative;
                 padding-top: 140px;
+                max-width: 420px;
+                margin: 0 auto;
+                background: rgba(255,255,255,0.88);
+                border: 1px solid rgba(200,215,242,0.9);
+                border-radius: 16px;
+                padding: 36px 32px;
+                box-shadow: 0 14px 32px rgba(25,60,120,0.12);
             }}
 
             /* ---------------------------
                FIX LABEL COLOR (Enter Password)
             ----------------------------*/
             label, .stTextInput label {{
-                color: #ffffff !important;
+                color: #0b1a2b !important;
                 font-weight: 600 !important;
             }}
 
@@ -107,15 +114,15 @@ if not st.session_state.admin_logged_in:
                STYLE PASSWORD INPUT BOX
             ----------------------------*/
             .stTextInput > div > div > input {{
-                color: white !important;
-                background-color: rgba(0,0,0,0.35) !important;
-                border: 1px solid #ffffff66 !important;
+                color: #0b1a2b !important;
+                background-color: #ffffff !important;
+                border: 1px solid #c8d7f2 !important;
                 border-radius: 10px !important;
                 padding: 10px !important;
             }}
 
             input::placeholder {{
-                color: #eeeeee !important;
+                color: #5b6b80 !important;
                 opacity: 1 !important;
             }}
 
@@ -134,7 +141,7 @@ if not st.session_state.admin_logged_in:
     # LOGIN FORM
     st.markdown("<div class='login-container'>", unsafe_allow_html=True)
     st.markdown(
-        "<h1 style='text-align:center; color:white;'>Admin Login</h1>",
+        "<h1 style='text-align:center; color:#2f6fe4;'>Admin Login</h1>",
         unsafe_allow_html=True
     )
 

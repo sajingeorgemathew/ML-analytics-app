@@ -13,19 +13,19 @@ from modules.modeling import compute_mutual_information
 # ======================================================
 def apply_dark_style(fig):
     fig.update_layout(
-        plot_bgcolor="rgba(0,0,0,0)",    # transparent background
-        paper_bgcolor="rgba(0,0,0,0)",
-        font_color="white",
-        title_font_color="white",
+        plot_bgcolor="rgba(255,255,255,1)",
+        paper_bgcolor="rgba(255,255,255,1)",
+        font_color="#0b1a2b",
+        title_font_color="#0b1a2b",
         xaxis=dict(
-            color="white",
-            title_font=dict(color="white")
+            color="#0b1a2b",
+            title_font=dict(color="#0b1a2b")
         ),
         yaxis=dict(
-            color="white",
-            title_font=dict(color="white")
+            color="#0b1a2b",
+            title_font=dict(color="#0b1a2b")
         ),
-        legend=dict(font=dict(color="white"))
+        legend=dict(font=dict(color="#0b1a2b"))
     )
     return fig
 
@@ -73,7 +73,7 @@ def render_time_series(df: pd.DataFrame, target: str):
                 x=date_col,
                 y=target,
                 title=f"{target} Time Series",
-                template="plotly_dark"
+                template="plotly_white"
             )
 
             apply_dark_style(fig)
@@ -104,7 +104,7 @@ def render_model_visuals(model_state: dict):
             y=y_pred,
             labels={"x": "Actual", "y": "Predicted"},
             title="Predicted vs Actual",
-            template="plotly_dark"
+            template="plotly_white"
         )
 
         # Perfect Fit Line
@@ -146,7 +146,7 @@ def render_model_visuals(model_state: dict):
             title="Confusion Matrix",
             xaxis_title="Predicted",
             yaxis_title="Actual",
-            template="plotly_dark"
+            template="plotly_white"
         )
 
         apply_dark_style(fig)
@@ -176,7 +176,7 @@ def render_model_visuals(model_state: dict):
             y="feature",
             orientation="h",
             title="Top 10 Features",
-            template="plotly_dark"
+            template="plotly_white"
         )
 
         apply_dark_style(fig)
@@ -201,7 +201,7 @@ def render_mutual_information(df: pd.DataFrame, model_state: dict):
 
     mi_df = compute_mutual_information(df, target, feature_cols, task_type)
 
-    st.subheader("📎 Mutual Information Feature Importance")
+    st.subheader("Mutual Information Feature Importance")
     st.write("This measures how much each feature reduces uncertainty about the target.")
 
     st.dataframe(mi_df.head(15))
@@ -215,7 +215,7 @@ def render_mutual_information(df: pd.DataFrame, model_state: dict):
         orientation="h",
         labels={"mutual_information": "Mutual Information"},
         title=f"Top 10 Features by Mutual Information ({best_model_name})",
-        template="plotly_dark"
+        template="plotly_white"
     )
 
     apply_dark_style(fig)

@@ -137,7 +137,7 @@ with tab3:
 # QUICK STATS — MOVED BELOW TABS
 # ======================================================
 st.markdown("---")
-st.subheader(" Quick Stats Summary")
+st.subheader("Quick Stats Summary")
 
 numeric_cols = df.select_dtypes(include="number").columns.tolist()
 

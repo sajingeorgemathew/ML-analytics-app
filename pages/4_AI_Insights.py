@@ -16,7 +16,7 @@ if "active_dataset" not in st.session_state or st.session_state.active_dataset i
 
 df = st.session_state.active_dataset
 
-st.title("🤖 AI Insight Engine")
+st.title("AI Insight Engine")
 
 
 # ---------------- MODEL CHECK ----------------

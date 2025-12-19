@@ -19,7 +19,7 @@ if "active_dataset" not in st.session_state or st.session_state.active_dataset i
 
 df = st.session_state.active_dataset
 
-st.title("🤖 Model Training")
+st.title("Model Training")
 
 # ===============================================================
 # 1️⃣ TARGET SELECTION (ALWAYS FIRST STEP)

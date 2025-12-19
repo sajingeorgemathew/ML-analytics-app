@@ -15,7 +15,7 @@ if "active_dataset" not in st.session_state or st.session_state.active_dataset i
 
 df = st.session_state.active_dataset   # <-- always available now
 
-st.title("📁 Datasets Overview")
+st.title("Datasets Overview")
 
 if "datasets" not in st.session_state or len(st.session_state["datasets"]) == 0:
     st.info("No datasets loaded yet.")

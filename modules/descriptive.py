@@ -5,12 +5,12 @@ import plotly.graph_objects as go
 # Reusable layout styling
 def apply_dark_style(fig):
     fig.update_layout(
-        plot_bgcolor="rgba(0,0,0,0)",
-        paper_bgcolor="rgba(0,0,0,0)",
-        font_color="white",
-        title_font_color="white",
-        xaxis=dict(color="white", title_font=dict(color="white")),
-        yaxis=dict(color="white", title_font=dict(color="white")),
+        plot_bgcolor="rgba(255,255,255,1)",
+        paper_bgcolor="rgba(255,255,255,1)",
+        font_color="#0b1a2b",
+        title_font_color="#0b1a2b",
+        xaxis=dict(color="#0b1a2b", title_font=dict(color="#0b1a2b")),
+        yaxis=dict(color="#0b1a2b", title_font=dict(color="#0b1a2b")),
     )
     return fig
 
@@ -26,7 +26,7 @@ def plot_histogram(df, column):
         marginal="box",
         opacity=0.85,
         title=f"Histogram: {column}",
-        template="plotly_dark",
+        template="plotly_white",
     )
     apply_dark_style(fig)
     st.plotly_chart(fig, use_container_width=True)
@@ -41,7 +41,7 @@ def plot_boxplot(df, column):
         y=column,
         points="all",
         title=f"Boxplot: {column}",
-        template="plotly_dark",
+        template="plotly_white",
     )
     apply_dark_style(fig)
     st.plotly_chart(fig, use_container_width=True)
@@ -57,7 +57,7 @@ def plot_scatter(df, x, y):
         y=y,
         trendline="ols",
         title=f"Scatter Plot: {x} vs {y}",
-        template="plotly_dark",
+        template="plotly_white",
     )
     apply_dark_style(fig)
     st.plotly_chart(fig, use_container_width=True)
@@ -82,12 +82,12 @@ def plot_corr_heatmap(df, cols):
     # Heatmap should NOT be transparent
     fig.update_layout(
         title="Correlation Heatmap",
-        template="plotly_dark",
+        template="plotly_white",
         height=500,
-        plot_bgcolor="rgba(30,30,30,1)",
-        paper_bgcolor="rgba(30,30,30,1)",
-        font_color="white",
-        title_font_color="white",
+        plot_bgcolor="rgba(255,255,255,1)",
+        paper_bgcolor="rgba(255,255,255,1)",
+        font_color="#0b1a2b",
+        title_font_color="#0b1a2b",
     )
 
     st.plotly_chart(fig, use_container_width=True)
@@ -106,7 +106,7 @@ def plot_bar(df, column):
         y="Count",
         text="Count",
         title=f"Value Counts: {column}",
-        template="plotly_dark",
+        template="plotly_white",
     )
 
     fig.update_traces(textposition="outside")
@@ -127,7 +127,7 @@ def plot_pairplot(df, cols):
         df[cols],
         dimensions=cols,
         title="Scatter Matrix (Pairplot Alternative)",
-        template="plotly_dark",
+        template="plotly_white",
     )
 
     fig.update_traces(diagonal_visible=False)
